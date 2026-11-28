@@ -2,7 +2,9 @@
 
 using Services;
 using Entity;
-
+using Service;
+using DTO;
+using AutoMapper;
 namespace webAPI.Controllers
 {
     [Route("api/[controller]")]
@@ -11,10 +13,12 @@ namespace webAPI.Controllers
     {
         private readonly IUserService _usersService;
         ILogger<UsersController> _logger;
-        public UsersController(IUserService usersService, ILogger<UsersController> _logger)
+        private readonly IMapper _mapper;
+        public UsersController(IUserService usersService, ILogger<UsersController> _logger, IMapper _mapper)
         {
             _usersService = usersService;
             this._logger = _logger;
+            this._mapper = _mapper;
         }
 
         // GET: api/<UsersController>
@@ -28,31 +32,38 @@ namespace webAPI.Controllers
         [HttpGet("{id}")]
         public async Task<IActionResult> Get(int id)
         {
-
             User user = await _usersService.GetUserById(id);
-            if (user == null) return NoContent();
-            return Ok(user);
+
+            if (user == null)
+                return NotFound();
+            UserDto userDto = _mapper.Map<UserDto>(user);
+            return Ok(userDto);
         }
 
         // POST api/<UsersController>
         [HttpPost]
-        public async Task<ActionResult<User>> Post([FromBody] User user)
+        public async Task<ActionResult<UserDto>> Post([FromBody] UserRegisterDto userDto)
         {
-            User added = await _usersService.AddUser(user);
-            if (added == null) return BadRequest();
-            return CreatedAtAction(nameof(Get), new { id = added.Id },
-            added);
+            User added = await _usersService.AddUser(_mapper.Map<User>(userDto));
+
+            if (added == null)
+                return BadRequest();
+
+            UserDto result = _mapper.Map<UserDto>(added);
+
+            return CreatedAtAction(nameof(Get), new { id = added.Id }, result);
         }
 
 
         // POST api/User/login
         [HttpPost("login")]
-        public async Task<ActionResult<User>> Post([FromBody] UserLogIn loginUser)
+        public async Task<ActionResult<User>> Post([FromBody] UserLoginDto loginUserDto)
         {
-            User login = await _usersService.Login(loginUser);
+            User login = await _usersService.Login(_mapper.Map<UserLogIn>(loginUserDto));
             if (login == null) return Unauthorized();
             _logger.LogInformation("user login BF");
-            return Ok(login);
+            UserDto loginDto = _mapper.Map<UserDto>(login);
+            return Ok(loginDto);
         }
 
         [HttpPost("password")]
@@ -63,11 +74,18 @@ namespace webAPI.Controllers
 
         // PUT api/<UsersController>/5
         [HttpPut("{id}")]
-        public async Task<IActionResult> Put(int id, [FromBody] User user)
+        public async Task<ActionResult<UserDto>> Put(int id, [FromBody] UserDto userDto)
         {
+            User user = _mapper.Map<User>(userDto);
+
             User update = await _usersService.UpdateUser(id, user);
-            if (update == null) return BadRequest();
-            return Ok(update);
+
+            if (update == null)
+                return BadRequest();
+
+            UserDto result = _mapper.Map<UserDto>(update);
+
+            return Ok(result);
         }
 
         // DELETE api/<UsersController>/5

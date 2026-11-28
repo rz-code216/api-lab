@@ -22,9 +22,14 @@ builder.Services.AddTransient<IOrdersService, OrdersService>();
 builder.Services.AddTransient<IOrdersRepository, OrdersRepository>();
 
 builder.Host.UseNLog();
-
+builder.Services.AddOpenApi();
+builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 var app = builder.Build();
-
+app.MapOpenApi();
+app.UseSwaggerUI(options =>
+{
+   options.SwaggerEndpoint("/openapi/v1.json", "v1");
+});
 // Configure the HTTP request pipeline.
 app.UseHttpsRedirection();
 app.UseStaticFiles();

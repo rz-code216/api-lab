@@ -2,8 +2,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Service;
 
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-
 namespace webAPI.Controllers
 {
     [Route("api/[controller]")]
@@ -17,9 +15,7 @@ namespace webAPI.Controllers
         }
         // GET: api/<ProductsController>
         [HttpGet]
-        [HttpGet]
-        public async Task<IActionResult> Get(int position, int skip, string? desc,
-    decimal? minPrice, decimal? maxPrice, [FromQuery] int?[] categoryIds)
+        public async Task<IActionResult> Get(int position, int skip, string? desc,decimal? minPrice, decimal? maxPrice, [FromQuery] int?[] categoryIds)
         {
 
             var (items, totalCount) = await productService.GetAllProducts(position, skip, desc,
@@ -27,6 +23,7 @@ namespace webAPI.Controllers
 
             return Ok(new { items, totalCount });
         }
+
 
         // GET api/<CategoriesController>/5
         [HttpGet("{id}")]

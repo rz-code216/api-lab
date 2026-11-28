@@ -1,23 +1,27 @@
-﻿using Entity;
+﻿using DTO;
+using Entity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Repositories;
-
+using AutoMapper;
 namespace Services
 {
     public class UsersService : IUserService
     {
-        
+        private readonly IMapper _mapper;
         private readonly IUsersRepository repository;
         private readonly IConfiguration configuration;
-        public UsersService(IUsersRepository repository, IConfiguration configuration)
+        public UsersService(IUsersRepository repository, IConfiguration configuration, IMapper mapper)
         {
             this.repository = repository;
             this.configuration = configuration;
         }
         public async Task<User> GetUserById(int id)
         {
-            return await repository.GetUserById(id);
+            User user = await repository.GetUserById(id);
+            if (user == null)
+                return null;
+            return user;
         }
         public async Task<User> AddUser(User user)
         {
