@@ -7,6 +7,7 @@ using System.Text;
 
 namespace Service
 {
+    //The assignment asks every service class to implement an interface: which interface does Mapping implement, or is it a service?
     public class Mapping: Profile
     {
         public Mapping()
