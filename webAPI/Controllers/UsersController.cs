@@ -42,6 +42,7 @@ namespace webAPI.Controllers
 
         // POST api/<UsersController>
         [HttpPost]
+        //Why does registration fail with validation errors for FirstName, LastName and Email? The assignment asks POST to create the user, so check what the request body sends and how it is mapped
         public async Task<ActionResult<UserDto>> Post([FromBody] UserRegisterDto userDto)
         {
             User added = await _usersService.AddUser(_mapper.Map<User>(userDto));
@@ -60,6 +61,7 @@ namespace webAPI.Controllers
         public async Task<ActionResult<User>> Post([FromBody] UserLoginDto loginUserDto)
         {
             User login = await _usersService.Login(_mapper.Map<UserLogIn>(loginUserDto));
+            //Why does login fail with a validation error for Email? Also, the assignment asks a wrong login to return 204 NoContent, not Unauthorized
             if (login == null) return Unauthorized();
             _logger.LogInformation("user login BF");
             UserDto loginDto = _mapper.Map<UserDto>(login);

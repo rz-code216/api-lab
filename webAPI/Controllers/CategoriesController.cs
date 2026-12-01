@@ -27,6 +27,7 @@ namespace webAPI.Controllers
 
         // GET api/<CategoriesController>/5
         [HttpGet("{id}")]
+        //The assignment asks public controller methods to be async and return Task or Task<T>
         public string Get(int id)
         {
             return "value";
@@ -34,12 +35,14 @@ namespace webAPI.Controllers
 
         // POST api/<CategoriesController>
         [HttpPost]
+        //The assignment asks public controller methods to be async and return Task or Task<T>
         public void Post([FromBody] string value)
         {
         }
 
         // PUT api/<CategoriesController>/5
         [HttpPut("{id}")]
+        //The assignment asks public controller methods to be async and return Task or Task<T>
         public void Put(int id, [FromBody] string value)
         {
         }
