@@ -27,6 +27,7 @@ namespace webAPI.Controllers
 
         // GET api/<CategoriesController>/5
         [HttpGet("{id}")]
+        //The assignment asks all controller methods to use async/await: return Task<...> (this one is still the template code)
         public string Get(int id)
         {
             return "value";
@@ -34,12 +35,14 @@ namespace webAPI.Controllers
 
         // POST api/<CategoriesController>
         [HttpPost]
+        //The assignment asks all controller methods to use async/await: return Task or Task<IActionResult>
         public void Post([FromBody] string value)
         {
         }
 
         // PUT api/<CategoriesController>/5
         [HttpPut("{id}")]
+        //The assignment asks all controller methods to use async/await: return Task<IActionResult>
         public void Put(int id, [FromBody] string value)
         {
         }

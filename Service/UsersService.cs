@@ -6,6 +6,7 @@ using Repositories;
 using AutoMapper;
 namespace Services
 {
+    //The ILogger is not injected here: where is the log message for the user login? The assignment asks to inject ILogger in the constructor and write a log message when a user logs in
     public class UsersService : IUserService
     {
         private readonly IMapper _mapper;
@@ -39,6 +40,7 @@ namespace Services
         }
         public async Task<User> UpdateUser(int id, User user)
         {
+            //The password strength threshold is written as a number here: read it from the configuration, like in AddUser
             if (ValidatePassword(user.Password) < 3)
                 return null;
             return await repository.UpdateUser(id, user);
