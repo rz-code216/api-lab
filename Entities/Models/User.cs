@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
+//The assignment asks the entity's namespace to be exactly the Entities project's namespace (Entities), not Entity
 namespace Entity;
 
 public partial class User

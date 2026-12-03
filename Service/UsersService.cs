@@ -39,6 +39,7 @@ namespace Services
         }
         public async Task<User> UpdateUser(int id, User user)
         {
+            //The assignment asks to keep the password strength parameter in appsettings and read it with IConfiguration, not to write it in the code
             if (ValidatePassword(user.Password) < 3)
                 return null;
             return await repository.UpdateUser(id, user);
