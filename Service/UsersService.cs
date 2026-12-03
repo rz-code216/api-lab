@@ -6,7 +6,6 @@ using Repositories;
 using AutoMapper;
 namespace Services
 {
-    //The ILogger is not injected here: where is the log message for the user login? The assignment asks to inject ILogger in the constructor and write a log message when a user logs in
     public class UsersService : IUserService
     {
         private readonly IMapper _mapper;
