@@ -11,6 +11,7 @@ namespace Services
         private readonly IMapper _mapper;
         private readonly IUsersRepository repository;
         private readonly IConfiguration configuration;
+        //The mapper parameter isn't saved in _mapper: is IMapper needed in this service?
         public UsersService(IUsersRepository repository, IConfiguration configuration, IMapper mapper)
         {
             this.repository = repository;
@@ -39,6 +40,7 @@ namespace Services
         }
         public async Task<User> UpdateUser(int id, User user)
         {
+            //Why is the required strength written here as the number 3? AddUser reads it from the configuration (PasswordStrengthRequired): do the same here
             if (ValidatePassword(user.Password) < 3)
                 return null;
             return await repository.UpdateUser(id, user);

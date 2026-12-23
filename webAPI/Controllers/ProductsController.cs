@@ -26,6 +26,7 @@ namespace webAPI.Controllers
 
 
         // GET api/<CategoriesController>/5
+        //The assignment asks controller actions to use DTOs (for example ProductDto), not the entity Product
         [HttpGet("{id}")]
         public async Task<Product> Get(int id)
         {
